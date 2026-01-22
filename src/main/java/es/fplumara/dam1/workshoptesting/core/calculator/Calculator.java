@@ -1,4 +1,5 @@
-package es.fplumara.dam1.workshoptesting.core.calculator.Calculator;
+package es.fplumara.dam1.workshoptesting.core.calculator;
+
 public class Calculator {
 
     public int add(int a, int b) {
@@ -16,3 +17,4 @@ public class Calculator {
         return a / b;
     }
 }
+

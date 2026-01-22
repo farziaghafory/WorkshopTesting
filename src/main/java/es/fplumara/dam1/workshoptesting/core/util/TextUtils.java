@@ -7,6 +7,6 @@ public class TextUtils {
 
     public static String normalize(String s) {
         if (s == null) return null;
-        return s.toLowerCase();
+        return s.trim().toLowerCase();
     }
 }

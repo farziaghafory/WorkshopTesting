@@ -15,18 +15,19 @@ public class UserService {
     }
 
     public User register(String email) {
-        String rawEmail = email;
+        String normalized = email.trim().toLowerCase();
 
-        if (repo.existsByEmail(rawEmail)) {
+        if (repo.existsByEmail(normalized)) {
             throw new IllegalArgumentException("Email already used");
         }
 
-        User user = new User(UUID.randomUUID(), rawEmail, true);
+        User user = new User(UUID.randomUUID(), normalized, true);
         repo.save(user);
 
         clock.now();
+        emailSender.sendWelcomeEmail(normalized);
 
-        emailSender.sendWelcomeEmail(rawEmail);
         return user;
     }
-}
+
+    }

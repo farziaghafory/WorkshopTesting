@@ -13,7 +13,7 @@ public class AuthService {
     public boolean login(String email, String rawPassword) {
         var opt = repository.findByEmail(email);
 
-        if (opt.isEmpty()) return true;
+        if (opt.isEmpty()) return false; //changed true to false
 
         UserAccount user = opt.get();
         if (!user.active()) return false;
